@@ -512,6 +512,7 @@ class Game {
   continueAfterReveal() {
     haptics.tap();
     audio.stopPlayback();
+    this.lastTake = null; // the take is only kept so it can be replayed on the score screen
     if (this.isLastTurnOfRound) {
       this.go('recap');
     } else {
@@ -556,6 +557,7 @@ class Game {
     this.token++;
     this.takeStarting = false;
     this.loadingPrompt = false;
+    this.lastTake = null;
     audio.cancelRecording();
     audio.stopPlayback();
     this.liveLevel = 0;

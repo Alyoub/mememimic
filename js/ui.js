@@ -286,8 +286,8 @@ function TurnDots() {
 function HandoffScreen() {
   const player = game.currentPlayer;
   const solo = game.players.length === 1;
-  const prompt = solo ? 'Copy the sound and chase your best score.'
-    : game.turn === 0 && game.round === 0 ? "You're up first. Everyone else, get ready to judge." : 'Your turn to make some noise.';
+  const prompt = solo ? 'Copy the sound and see how high you can score.'
+    : game.turn === 0 && game.round === 0 ? "You're up first. Everyone else, get ready to cheer." : 'Your turn to make some noise.';
   return html`<${Scaffold}
     top=${html`<${MatchTopBar} />`}
     bottom=${html`<div class="stack gap20 center">
@@ -526,7 +526,7 @@ function HowToPlay() {
   const steps = [
     ['ear', 'Listen', 'Everyone gets the same weird meme sound each round. You can hear it twice.'],
     ['mic', 'Imitate', 'Get close to the mic and copy it. The pitch, the rhythm, the length all count.'],
-    ['trophy', 'Score & pass', 'Your character judges the echo out of 100, then the phone moves on.'],
+    ['trophy', 'Score & pass', 'The game scores your echo out of 100, then the phone moves on. Everyone copies the same sound each round, and the highest total after the last round wins.'],
   ];
   const close = () => game.setShowHowToPlay(false);
   return html`<${Sheet} title="How to play" onClose=${close}>
@@ -535,7 +535,8 @@ function HowToPlay() {
         <span class="step-icon s${i}"><${Icon} name=${icon} size=${24} /></span>
         <div><div class="step-title">${title}</div><p class="body muted">${text}</p></div>
       </div>`)}
-      <p class="footnote faint">Your recordings stay on this device. They're scored in your browser and never uploaded.</p>
+      <p class="footnote faint">No microphone, or it's blocked? Tap Demo take on your turn. The score is clearly marked as a demo. Your recordings stay on this device: they're scored in your browser and never uploaded.</p>
+      <a class="footnote more-help" href="#about" onClick=${close}>Full guide, scoring and microphone help</a>
       <${Chunky} onClick=${close}>Got it<//>
     </div>
   <//>`;
@@ -573,13 +574,17 @@ function Settings() {
         <h3>Microphone</h3>
         <div class="panel settings-card">
           <div class="setting-row"><span class="row-label"><${Icon} name="mic" size=${18} />${micTitle}</span>${mic === 'granted' ? html`<span class="ok"><${Icon} name="check" size=${18} /></span>` : null}</div>
-          <p class="footnote faint">${mic === 'denied' ? "To turn it on, open your browser's site settings for this page (the icon in the address bar) and allow the microphone. " : ''}Meme Mimic listens only while you record a take. Audio is scored in your browser and never uploaded.</p>
+          <p class="footnote faint">${mic === 'denied' ? "To turn it on, open your browser's site settings for this page (the icon in the address bar) and allow the microphone. " : ''}Meme Mimic only opens the microphone when you press record. Audio is scored in your browser and never uploaded.</p>
         </div>
       </section>
       <section class="settings-section">
         <h3>More</h3>
         <div class="panel settings-card">
+          <a class="setting-row" href="support/" target="_blank" rel="noopener"><span class="row-label"><${Icon} name="book" size=${18} />Help & contact</span><${Icon} name="external" size=${15} /></a>
+          <hr />
           <a class="setting-row" href="privacy/" target="_blank" rel="noopener"><span class="row-label"><${Icon} name="shield" size=${18} />Privacy policy</span><${Icon} name="external" size=${15} /></a>
+          <hr />
+          <a class="setting-row" href="terms/" target="_blank" rel="noopener"><span class="row-label"><${Icon} name="shield" size=${18} />Terms & sound credits</span><${Icon} name="external" size=${15} /></a>
           <hr />
           <button class="setting-row" type="button" onClick=${share}><span class="row-label"><${Icon} name="share" size=${18} />Share the game</span></button>
           ${APP_STORE_URL && html`<hr /><a class="setting-row" href=${APP_STORE_URL} target="_blank" rel="noopener"><span class="row-label"><${Icon} name="apple" size=${18} />Get the iPhone app</span><${Icon} name="external" size=${15} /></a>`}

@@ -1,8 +1,8 @@
 User-agent: *
 Allow: /
 
-# This repository also holds the iOS project and internal notes, which GitHub Pages
-# publishes too. They aren't part of the website, so crawlers skip them.
+# This repository also holds the iOS project and internal notes. Jekyll (_config.yml)
+# already leaves them out of the published site; these rules are a second safeguard.
 # The game's own files (js, css, vendor, models, sounds, img) stay crawlable so Google
 # can render the page.
 Disallow: /EchoBloom/
@@ -14,6 +14,9 @@ Disallow: /captures/
 Disallow: /chars/
 Disallow: /docs/
 Disallow: /mp3/
+# /sites/meme-mimic/dist/ is the old address of the game. Its page just redirects to the
+# homepage, so crawlers must be allowed to fetch it and see the redirect.
+Allow: /sites/meme-mimic/dist/
 Disallow: /sites/
 Disallow: /alotfi
 Disallow: /pop

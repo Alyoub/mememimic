@@ -55,7 +55,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/app.css?v=2">
+  <link rel="stylesheet" href="css/app.css?v=3">
 
   <script type="importmap">
   {
@@ -87,9 +87,9 @@
         "alternateName": ["Meme Mimic: Party Voice Game", "Mimic Party Game"],
         "description": "A pass-and-play mimic party game: hear a funny meme sound, copy it with your voice and get scored out of 100. 1 to 8 players, free in your browser.",
         "genre": ["Party", "Music", "Casual"],
-        "gamePlatform": ["Web browser", "iPhone", "iPad"],
+        "gamePlatform": ["Web browser"],
         "applicationCategory": "GameApplication",
-        "operatingSystem": "Any",
+        "operatingSystem": "Any (runs in a web browser)",
         "playMode": ["SinglePlayer", "MultiPlayer"],
         "numberOfPlayers": { "@type": "QuantitativeValue", "minValue": 1, "maxValue": 8 },
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
@@ -99,7 +99,7 @@
         "mainEntity": [
           { "@type": "Question", "name": "What is Meme Mimic?", "acceptedAnswer": { "@type": "Answer", "text": "A pass-and-play party game where you mimic funny meme sounds with your voice and get scored out of 100." } },
           { "@type": "Question", "name": "Is Meme Mimic free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The web version is free in any modern browser on phone, tablet or computer, with no download and no account." } },
-          { "@type": "Question", "name": "How many players can play?", "acceptedAnswer": { "@type": "Answer", "text": "1 to 8 players on one device. Play solo to beat your best score, or pass the phone around the room." } },
+          { "@type": "Question", "name": "How many players can play?", "acceptedAnswer": { "@type": "Answer", "text": "1 to 8 players on one device. Play solo to see how high you can score, or pass the phone around the room." } },
           { "@type": "Question", "name": "How is my impression scored?", "acceptedAnswer": { "@type": "Answer", "text": "Your take is compared with the original sound on pitch shape, rhythm and length, entirely in your browser. A deep voice copying a high squeak is judged on the shape of the pitch, not how high it is." } },
           { "@type": "Question", "name": "Are my recordings uploaded?", "acceptedAnswer": { "@type": "Answer", "text": "No. Recordings are analyzed on your device, kept in memory for the current turn only, and never uploaded or saved." } }
         ]
@@ -154,8 +154,16 @@
         <li><strong>Choose sound packs and rounds.</strong> Mix any of the five packs and play 1, 3 or 5 rounds.</li>
         <li><strong>Listen.</strong> Every round, everyone gets the same meme sound. You can hear it twice.</li>
         <li><strong>Mimic it.</strong> After a 3‑2‑1 count-in, copy the sound into the microphone. Recording stops by itself when you go quiet.</li>
-        <li><strong>Get scored and pass.</strong> Your character judges the echo out of 100. After the last round, the winner takes the podium.</li>
+        <li><strong>Get scored and pass.</strong> The game scores your echo out of 100 and your character reacts. Then pass the phone to the next player. After the last round, the winner takes the podium.</li>
       </ol>
+
+      <h2>How turns and rounds work</h2>
+      <ul>
+        <li><strong>One device, passed around.</strong> The screen tells you whose turn it is ("Pass the phone to…"). The next player taps "I'm … Let's go!" to start their turn. Playing solo? You just keep going.</li>
+        <li><strong>Same sound for everyone.</strong> Within a round every player copies the same sound, so the scores compare fairly. Each new round has a new sound and a different player goes first.</li>
+        <li><strong>Rounds add up.</strong> After each round you see the standings and who moved up or down. When the last round ends, the highest total wins. Players on equal totals share the win. Rematch starts over with the same crew.</li>
+        <li><strong>Leaving early.</strong> The X at the top asks first, then ends the match. Scores from a match you quit are not kept.</li>
+      </ul>
 
       <h2>36 real meme sounds in five packs</h2>
       <ul class="pack-grid">
@@ -165,15 +173,36 @@
         <li><b>Brainrot</b><span>Italian brainrot, Dragon Cannelloni, Plankton AUGHHH, Cat Ringtone.</span></li>
         <li><b>Movie &amp; TV Lines</b><span>No It's Thursday Bro, Nobody's Gonna Know, Surprise!</span></li>
       </ul>
+      <p>Some clips contain strong language, and you can switch packs off before you start. The clips are short excerpts of well-known internet memes that belong to their original creators; see the <a href="terms/">terms and sound credits</a>.</p>
 
-      <h2>How the scoring works</h2>
-      <p>Meme Mimic compares your take with the original on three things, entirely in your browser:</p>
+      <h2>How scoring works, and what the number means</h2>
+      <p>Each turn gets a score out of 100. Meme Mimic compares your take with the original on three things, entirely in your browser:</p>
       <ul>
         <li><strong>Pitch (55%)</strong>: the shape of the melody, measured relative to each sound's own middle note. A deep voice copying a tiny squeak is judged on the ups and downs, not on how high it is.</li>
         <li><strong>Rhythm (30%)</strong>: the loudness pattern over time: the bursts, pauses and build-ups.</li>
         <li><strong>Length (15%)</strong>: how long the sound you made lasts compared to the original.</li>
       </ul>
       <p>The two sounds are lined up with dynamic time warping, so starting a little late or stretching a note is forgiven. A take that is too quiet isn't scored; you just go again.</p>
+      <p>The result screen shows your total and the three bars above, so you can see where you gained or lost points. The one-line verdict follows the total:</p>
+      <ul class="bands">
+        <li><b>90+</b><span>Uncanny. Are you the sound?</span></li>
+        <li><b>78–89</b><span>Seriously close!</span></li>
+        <li><b>62–77</b><span>Solid echo.</span></li>
+        <li><b>45–61</b><span>We heard the ambition.</span></li>
+        <li><b>Under 45</b><span>Bold. Interpretive. Wrong.</span></li>
+      </ul>
+      <p class="note">It's a party game, not a singing test. Your character cheers at 62 and above. The score measures how closely you copied one particular sound, so it says nothing about how good your voice is. A <strong>DEMO SCORE</strong> comes from the Demo take button, not from your voice. It is a made-up number so the game still works without a microphone. Your match total is the sum of your round scores.</p>
+
+      <h2 id="mic-help">If the microphone doesn't work</h2>
+      <ol>
+        <li><strong>Allow it when asked.</strong> The first time you press record, your browser asks to use the microphone. Choose Allow.</li>
+        <li><strong>Already blocked?</strong> On a computer or Android, click the lock or microphone icon in the address bar, set Microphone to Allow, then press record again. On iPhone or iPad Safari, tap <strong>aA</strong> in the address bar → Website Settings → Microphone → Allow.</li>
+        <li><strong>Try again.</strong> Pressing record again asks the browser again. If nothing changes, reload the page. Your crew and settings are saved on your device.</li>
+        <li><strong>Check other apps.</strong> A video call or another tab may be holding the microphone. Close it and retry.</li>
+        <li><strong>"Didn't catch that."</strong> The take was too quiet. Get closer and go again. You keep your remaining listens.</li>
+        <li><strong>No microphone at all?</strong> Tap <strong>Demo take</strong> on your turn. You get a score clearly marked DEMO SCORE and the game carries on.</li>
+      </ol>
+      <p>Still stuck? See <a href="support/">Support</a>.</p>
 
       <h2>17 characters to play as</h2>
       <ul class="cast">
@@ -203,17 +232,17 @@
       <h3>Is Meme Mimic free to play online?</h3>
       <p>Yes. The web version is free in any modern browser on phone, tablet or computer, with no download and no account. Your crew and settings are saved on your device.</p>
       <h3>How many players?</h3>
-      <p>1 to 8 players on one device. Play solo to beat your best score, or pass the phone and find out who's the best mimic.</p>
+      <p>1 to 8 players on one device. Play solo to see how high you can score, or pass the phone and find out who's the best mimic.</p>
       <h3>Do I need a microphone?</h3>
       <p>For real scoring, yes: your browser will ask for microphone access the first time you record. Without one, every turn has a clearly labeled demo take so the whole game still works.</p>
       <h3>Are my recordings uploaded?</h3>
-      <p>No. Your voice is analyzed on your device, kept in memory for the current turn only so you can replay it, and never uploaded or saved. See the <a href="privacy/">privacy policy</a>.</p>
+      <p>No. Your voice is analyzed on your device, kept in memory only so you can replay it on the score screen, and never uploaded or saved. See the <a href="privacy/">privacy policy</a>.</p>
       <h3>Why can't the game hear me?</h3>
-      <p>Allow the microphone for this site (look for the microphone or lock icon in the address bar), get closer, and copy the sound clearly. On iPhone, also check that no other app is using the microphone.</p>
+      <p>Follow the steps in <a href="#mic-help">If the microphone doesn't work</a>. The short version: allow the microphone for this site, get closer, and copy the sound clearly.</p>
 
       <footer class="site-footer">
         <span>© 2026 Meme Mimic · Characters by Quaternius (CC0)</span>
-        <nav aria-label="Site"><a href="privacy/">Privacy</a><a href="support/">Support</a><a href="#app">Play</a></nav>
+        <nav aria-label="Site"><a href="#app">Play</a><a href="support/">Support &amp; contact</a><a href="privacy/">Privacy</a><a href="terms/">Terms</a></nav>
       </footer>
     </div>
   </article>
